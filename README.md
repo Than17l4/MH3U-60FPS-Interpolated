@@ -142,6 +142,6 @@ It includes no game files. The patch is about 4 KB and holds only the changed pl
 ## Credits
 
 - **[Azahar](https://github.com/azahar-emu/azahar)** and **[Azahar RF](https://github.com/rfandango/azahar-rf)**: the emulators this runs on.
-- **[Unicorn](https://www.unicorn-engine.org/)**, **[Capstone](https://www.capstone-engine.org/)** and **[Keystone](https://www.keystone-engine.org/)**: the tools used to run, read and assemble the game's code for the tests.
+- **[Unicorn](https://github.com/unicorn-engine/unicorn)**, **[Capstone](https://github.com/capstone-engine/capstone)** and **[Keystone](https://github.com/keystone-engine/keystone)**: the tools used to run, read and assemble the game's code for the tests.
 - **[Claude](https://claude.com/claude-code)** (Anthropic) and **Codex** (OpenAI): the AI assistants.
 - The layout of this page was inspired by [MH3U Revival](https://github.com/Matt-Wood-23/mh3u-revival), which brings online play back to the Wii U version.
