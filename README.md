@@ -26,7 +26,7 @@ You need your own copy of the game. Nothing from it is included.
 - **Back up your save.** The charm table fix changes a number in the save file each time you load it.
 - **Remove other code mods for this game,** especially other 60 or 120 FPS patches. They can overwrite the same parts of the game. Texture packs are fine.
 
-**Download:** click **Code → Download ZIP** at the top of this page and unzip it. You need both the patch and the 60 FPS cheat.
+**Download:** get `MH3U-60FPS-Interpolated-v1.0.zip` from the **[latest release](../../releases/latest)** and unzip it. It has both the patch and the 60 FPS cheat, and you need both.
 
 ### Android, with Azahar RF
 
