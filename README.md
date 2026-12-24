@@ -23,7 +23,7 @@ You need your own copy of the game. Nothing from it is included.
 
 **Before you start**
 - **Check your version.** This only works with the US version, title ID `00040000000AE400`.
-- **Back up your save.** The charm table fix changes a number in the save file each time you load it.
+- **Back up your save.** The charm table fix changes a number in the save file each time you load it. The fix can't be turned off, so skip this patch if you want to keep your current table.
 - **Remove other code mods for this game,** especially other 60 or 120 FPS patches. They can overwrite the same parts of the game. Texture packs are fine.
 
 **Download:** get `MH3U-60FPS-Interpolated-v1.0.zip` from the **[latest release](../../releases/latest)** and unzip it. It has both the patch and the 60 FPS cheat, and you need both.
@@ -63,9 +63,9 @@ The game was built to run 30 steps a second. In each step it moves the hunter an
 2. The patch shows a picture halfway between the last step and the new one.
 3. Then it shows the new step itself, without running the game again.
 
-The halfway picture is drawn by the game from its own 3D models and camera. It isn't AI frame generation, which guesses a picture from two finished ones.
+This is called frame interpolation. The halfway picture is drawn by the game from its own 3D models and camera. It isn't AI frame generation, which guesses a picture from two finished ones.
 
-**The price:** a new pose is fully visible 1/60 of a second later than in a game that really runs at 60.
+**The price:** a new pose is fully visible 1/60 of a second later than in a game that really runs at 60. Compared with the original at 30 FPS, there's no added delay at a steady 60 FPS (simulated).
 
 The full explanation, with every place the patch changes, is in **[docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md)**.
 
