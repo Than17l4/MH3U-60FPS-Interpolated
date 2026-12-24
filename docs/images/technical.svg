@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800" width="1000" height="800" font-family="'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif" role="img" aria-labelledby="t d">
+<title id="t">What happens in every round of the game's main loop with the patch</title>
+<desc id="d">Every round, 60 times a second: run a game step if one is due, build a picture, start drawing it, wait for the clock and show it. A round with a game step builds the halfway picture between the last pose and the new one. A round without a step builds the new pose. So 30 game steps give 60 pictures.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#8c9bb2"/></marker></defs>
+<rect width="1000" height="800" rx="18" fill="#131a26"/>
+<text x="28" y="48" font-size="23" fill="#eef3fa" text-anchor="start" font-weight="700">What happens in one round</text>
+<text x="972" y="48" font-size="17" fill="#bcc7d8" text-anchor="end" font-weight="400">60 rounds a second, with the 60 FPS cheat on</text>
+<rect x="28" y="70" width="164" height="112" rx="12" fill="#1f2a3c"/>
+<text x="42" y="101" font-size="18" fill="#8c9bb2" text-anchor="start" font-weight="700">1</text>
+<text x="60" y="101" font-size="18" fill="#eef3fa" text-anchor="start" font-weight="600">Game step</text>
+<text x="42" y="132" font-size="16" fill="#c8d2e1" text-anchor="start" font-weight="400">Only if one is due:</text>
+<text x="42" y="156" font-size="16" fill="#c8d2e1" text-anchor="start" font-weight="400">read buttons, run it</text>
+<path d="M197 126h21" fill="none" stroke="#8c9bb2" stroke-width="2.500" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="223" y="70" width="164" height="112" rx="12" fill="#1f2a3c"/>
+<text x="237" y="101" font-size="18" fill="#8c9bb2" text-anchor="start" font-weight="700">2</text>
+<text x="255" y="101" font-size="18" fill="#eef3fa" text-anchor="start" font-weight="600">Build picture</text>
+<text x="237" y="132" font-size="16" fill="#c8d2e1" text-anchor="start" font-weight="400">After a step: halfway</text>
+<text x="237" y="156" font-size="16" fill="#c8d2e1" text-anchor="start" font-weight="400">Else: the new pose</text>
+<path d="M392 126h21" fill="none" stroke="#8c9bb2" stroke-width="2.500" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="418" y="70" width="164" height="112" rx="12" fill="#1f2a3c"/>
+<text x="432" y="101" font-size="18" fill="#8c9bb2" text-anchor="start" font-weight="700">3</text>
+<text x="450" y="101" font-size="18" fill="#eef3fa" text-anchor="start" font-weight="600">Start drawing</text>
+<text x="432" y="132" font-size="16" fill="#c8d2e1" text-anchor="start" font-weight="400">The render thread</text>
+<text x="432" y="156" font-size="16" fill="#c8d2e1" text-anchor="start" font-weight="400">draws the picture</text>
+<path d="M587 126h21" fill="none" stroke="#8c9bb2" stroke-width="2.500" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="613" y="70" width="164" height="112" rx="12" fill="#1f2a3c"/>
+<text x="627" y="101" font-size="18" fill="#8c9bb2" text-anchor="start" font-weight="700">4</text>
+<text x="645" y="101" font-size="18" fill="#eef3fa" text-anchor="start" font-weight="600">Wait</text>
+<text x="627" y="132" font-size="16" fill="#c8d2e1" text-anchor="start" font-weight="400">Until the clock says</text>
+<text x="627" y="156" font-size="16" fill="#c8d2e1" text-anchor="start" font-weight="400">16.7 ms are over</text>
+<path d="M782 126h21" fill="none" stroke="#8c9bb2" stroke-width="2.500" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="808" y="70" width="164" height="112" rx="12" fill="#1f2a3c"/>
+<text x="822" y="101" font-size="18" fill="#8c9bb2" text-anchor="start" font-weight="700">5</text>
+<text x="840" y="101" font-size="18" fill="#eef3fa" text-anchor="start" font-weight="600">Show picture</text>
+<text x="822" y="132" font-size="16" fill="#c8d2e1" text-anchor="start" font-weight="400">It goes to the</text>
+<text x="822" y="156" font-size="16" fill="#c8d2e1" text-anchor="start" font-weight="400">screen, then again</text>
+<path d="M890.0 190v22H110.0v-20" fill="none" stroke="#8c9bb2" stroke-width="2.500" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="28" y="276" font-size="23" fill="#eef3fa" text-anchor="start" font-weight="700">Six rounds in a row</text>
+<text x="972" y="276" font-size="17" fill="#bcc7d8" text-anchor="end" font-weight="400">at a steady 60 FPS, no added delay against the original (simulated)</text>
+<rect x="215" y="296" width="121" height="232" rx="12" fill="#1a2332"/>
+<text x="275.5" y="322" font-size="16" fill="#bcc7d8" text-anchor="middle" font-weight="400">round 1</text>
+<rect x="225" y="338" width="101" height="58" rx="9" fill="#5fd6a0" fill-opacity=".16" stroke="#5fd6a0" stroke-width="2"/>
+<text x="275.5" y="373" font-size="19" fill="#5fd6a0" text-anchor="middle" font-weight="700">step 2</text>
+<path d="M275.5 404v28" fill="none" stroke="#8c9bb2" stroke-width="2.500" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="225" y="440" width="101" height="70" rx="9" fill="#ffb547"/><rect x="230" y="445" width="91" height="60" rx="5" fill="none" stroke="#131a26" stroke-width="1.500" stroke-dasharray="5 4"/>
+<text x="275.5" y="484.45" font-size="27" fill="#131a26" text-anchor="middle" font-weight="700">1½</text>
+<rect x="342" y="296" width="121" height="232" rx="12" fill="#1a2332"/>
+<text x="402.5" y="322" font-size="16" fill="#bcc7d8" text-anchor="middle" font-weight="400">round 2</text>
+<text x="402.5" y="373" font-size="17.5" fill="#b8c2d3" text-anchor="middle" font-weight="400">no step</text>
+<path d="M402.5 404v28" fill="none" stroke="#8c9bb2" stroke-width="2.500" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="352" y="440" width="101" height="70" rx="9" fill="#5ab0ff"/>
+<text x="402.5" y="484.45" font-size="27" fill="#131a26" text-anchor="middle" font-weight="700">2</text>
+<rect x="469" y="296" width="121" height="232" rx="12" fill="#1a2332"/>
+<text x="529.5" y="322" font-size="16" fill="#bcc7d8" text-anchor="middle" font-weight="400">round 3</text>
+<rect x="479" y="338" width="101" height="58" rx="9" fill="#5fd6a0" fill-opacity=".16" stroke="#5fd6a0" stroke-width="2"/>
+<text x="529.5" y="373" font-size="19" fill="#5fd6a0" text-anchor="middle" font-weight="700">step 3</text>
+<path d="M529.5 404v28" fill="none" stroke="#8c9bb2" stroke-width="2.500" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="479" y="440" width="101" height="70" rx="9" fill="#ffb547"/><rect x="484" y="445" width="91" height="60" rx="5" fill="none" stroke="#131a26" stroke-width="1.500" stroke-dasharray="5 4"/>
+<text x="529.5" y="484.45" font-size="27" fill="#131a26" text-anchor="middle" font-weight="700">2½</text>
+<rect x="596" y="296" width="121" height="232" rx="12" fill="#1a2332"/>
+<text x="656.5" y="322" font-size="16" fill="#bcc7d8" text-anchor="middle" font-weight="400">round 4</text>
+<text x="656.5" y="373" font-size="17.5" fill="#b8c2d3" text-anchor="middle" font-weight="400">no step</text>
+<path d="M656.5 404v28" fill="none" stroke="#8c9bb2" stroke-width="2.500" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="606" y="440" width="101" height="70" rx="9" fill="#5ab0ff"/>
+<text x="656.5" y="484.45" font-size="27" fill="#131a26" text-anchor="middle" font-weight="700">3</text>
+<rect x="723" y="296" width="121" height="232" rx="12" fill="#1a2332"/>
+<text x="783.5" y="322" font-size="16" fill="#bcc7d8" text-anchor="middle" font-weight="400">round 5</text>
+<rect x="733" y="338" width="101" height="58" rx="9" fill="#5fd6a0" fill-opacity=".16" stroke="#5fd6a0" stroke-width="2"/>
+<text x="783.5" y="373" font-size="19" fill="#5fd6a0" text-anchor="middle" font-weight="700">step 4</text>
+<path d="M783.5 404v28" fill="none" stroke="#8c9bb2" stroke-width="2.500" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="733" y="440" width="101" height="70" rx="9" fill="#ffb547"/><rect x="738" y="445" width="91" height="60" rx="5" fill="none" stroke="#131a26" stroke-width="1.500" stroke-dasharray="5 4"/>
+<text x="783.5" y="484.45" font-size="27" fill="#131a26" text-anchor="middle" font-weight="700">3½</text>
+<rect x="850" y="296" width="121" height="232" rx="12" fill="#1a2332"/>
+<text x="910.5" y="322" font-size="16" fill="#bcc7d8" text-anchor="middle" font-weight="400">round 6</text>
+<text x="910.5" y="373" font-size="17.5" fill="#b8c2d3" text-anchor="middle" font-weight="400">no step</text>
+<path d="M910.5 404v28" fill="none" stroke="#8c9bb2" stroke-width="2.500" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="860" y="440" width="101" height="70" rx="9" fill="#5ab0ff"/>
+<text x="910.5" y="484.45" font-size="27" fill="#131a26" text-anchor="middle" font-weight="700">4</text>
+<g opacity=".4">
+<rect x="142" y="446" width="56" height="58" rx="9" fill="#5ab0ff"/>
+<text x="170.0" y="483.4" font-size="24" fill="#131a26" text-anchor="middle" font-weight="700">1</text>
+</g>
+<text x="170" y="530" font-size="15.5" fill="#bcc7d8" text-anchor="middle" font-weight="400">before</text>
+<text x="28" y="364" font-size="19" fill="#eef3fa" text-anchor="start" font-weight="600">Game step</text>
+<text x="28" y="388" font-size="17" fill="#bcc7d8" text-anchor="start" font-weight="400">30 a second</text>
+<text x="28" y="472" font-size="19" fill="#eef3fa" text-anchor="start" font-weight="600">Picture</text>
+<text x="28" y="496" font-size="17" fill="#bcc7d8" text-anchor="start" font-weight="400">60 a second</text>
+<rect x="300" y="544" width="34" height="26" rx="9" fill="#5ab0ff"/>
+<text x="317.0" y="562.25" font-size="15" fill="#131a26" text-anchor="middle" font-weight="700">1</text>
+<text x="344" y="563" font-size="17" fill="#bcc7d8" text-anchor="start" font-weight="400">pose from a game step</text>
+<rect x="560" y="544" width="34" height="26" rx="9" fill="#ffb547"/>
+<text x="577.0" y="561.9" font-size="14" fill="#131a26" text-anchor="middle" font-weight="700">1½</text>
+<text x="604" y="563" font-size="17" fill="#bcc7d8" text-anchor="start" font-weight="400">halfway pose, added by the patch</text>
+<rect x="28" y="596" width="462" height="176" rx="12" fill="#1f2a3c"/>
+<rect x="510" y="596" width="462" height="176" rx="12" fill="#1f2a3c"/>
+<text x="48" y="630" font-size="19" fill="#eef3fa" text-anchor="start" font-weight="700">How a halfway pose is made</text>
+<text x="54" y="685" font-size="32" fill="#bcc7d8" text-anchor="middle" font-weight="400">(</text>
+<rect x="66" y="650" width="66" height="50" rx="9" fill="#5ab0ff"/>
+<text x="99.0" y="683.4" font-size="24" fill="#131a26" text-anchor="middle" font-weight="700">1</text>
+<text x="149" y="684" font-size="26" fill="#bcc7d8" text-anchor="middle" font-weight="400">+</text>
+<rect x="166" y="650" width="66" height="50" rx="9" fill="#5ab0ff"/>
+<text x="199.0" y="683.4" font-size="24" fill="#131a26" text-anchor="middle" font-weight="700">2</text>
+<text x="244" y="685" font-size="32" fill="#bcc7d8" text-anchor="middle" font-weight="400">)</text>
+<text x="290" y="683" font-size="23" fill="#bcc7d8" text-anchor="middle" font-weight="400">÷ 2  =</text>
+<rect x="332" y="650" width="66" height="50" rx="9" fill="#ffb547"/><rect x="337" y="655" width="56" height="40" rx="5" fill="none" stroke="#131a26" stroke-width="1.500" stroke-dasharray="5 4"/>
+<text x="365.0" y="683.4" font-size="24" fill="#131a26" text-anchor="middle" font-weight="700">1½</text>
+<text x="48" y="730" font-size="16" fill="#bcc7d8" text-anchor="start" font-weight="400">Hunters, monsters and other models, part by part.</text>
+<text x="48" y="754" font-size="16" fill="#bcc7d8" text-anchor="start" font-weight="400">The camera is blended the same way.</text>
+<text x="530" y="630" font-size="19" fill="#eef3fa" text-anchor="start" font-weight="700">No halfway pose, the new one at once, if</text>
+<circle cx="538" cy="656" r="4.500" fill="#5ab0ff"/>
+<text x="553" y="662" font-size="16.5" fill="#bcc7d8" text-anchor="start" font-weight="400">something jumps a long way in one step</text>
+<circle cx="538" cy="686" r="4.500" fill="#5ab0ff"/>
+<text x="553" y="692" font-size="16.5" fill="#bcc7d8" text-anchor="start" font-weight="400">a whole body turns about 90 degrees or more</text>
+<circle cx="538" cy="716" r="4.500" fill="#5ab0ff"/>
+<text x="553" y="722" font-size="16.5" fill="#bcc7d8" text-anchor="start" font-weight="400">the camera cuts to another place</text>
+<circle cx="538" cy="746" r="4.500" fill="#5ab0ff"/>
+<text x="553" y="752" font-size="16.5" fill="#bcc7d8" text-anchor="start" font-weight="400">it wasn't on screen in the picture before</text>
+</svg>
