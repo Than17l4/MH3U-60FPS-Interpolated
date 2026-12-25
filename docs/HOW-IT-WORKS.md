@@ -15,7 +15,7 @@ This page explains everything the patch does. The first half is in plain languag
 
 ## Why not just a 60 FPS cheat?
 
-A 60 FPS cheat raises the game's own frame limit. The game then takes 60 steps a second instead of 30. It makes many movements smaller to match, but not all of them. Whatever it misses happens too fast or too often:
+The game has no 30 FPS cap of its own. Its built-in limit is 3000, and in my tests on Azahar and Azahar RF it ran at 60 FPS even without a cheat. A 60 FPS cheat only sets that limit to 60. Either way, the game takes twice as many steps a second as at 30 FPS. It makes many movements smaller to match, but not all of them. Whatever it misses happens too fast or too often:
 
 | What | At 60 steps a second | How I know |
 |---|---|---|
@@ -24,11 +24,11 @@ A 60 FPS cheat raises the game's own frame limit. The game then takes 60 steps a
 | Checks for hits | Happen twice as often | Read in the code |
 | Random choices of monsters | Are made twice as often | Read in the code |
 
-Fixing these one by one is possible, but there's no clear end to the list. So this patch leaves the game at 30 steps, where all of it is right already.
+Fixing these one by one is possible, but there's no clear end to the list. So this patch holds the game at 30 steps, the speed I used as the reference. [A real 3DS isn't locked to 30](../README.md#how-it-works), so some timing differs from the console.
 
 ## The idea
 
-You still switch on a 60 FPS cheat, because the game has to draw 60 times a second. The patch then decides what happens in each of those 60 rounds:
+You still switch on the 60 FPS cheat. It holds the game at 60 rounds a second, and that's how the patch was tested. The patch then decides what happens in each of those 60 rounds:
 
 | Round | Does the game take a step? | The picture it builds |
 |---|---|---|
@@ -43,7 +43,7 @@ For the halfway picture, the patch takes the last two poses of every body part a
 
 The game already had most of what this needs. Its models have room to keep an older pose, and its camera code can blend two views. The game uses the first only for background characters and other hunters, and never uses the second. The patch puts both to work.
 
-Because hits, damage, timers and monsters still run in the game's normal steps, the patch isn't meant to change any of them.
+Because hits, damage, timers and monsters still run in those 30 steps a second, the patch isn't meant to change any of them compared with the game capped at 30 FPS.
 
 ## When there is no halfway picture
 
@@ -60,11 +60,11 @@ Single body parts have no such limit. If one turns very far in a single step, as
 
 ## Buttons and delay
 
-- **Reading the buttons:** the patch reads them at the moments the original would have. In the simulated tests at a steady 60 FPS, every press arrived in the same step as in the original.
-- **Compared with the original at 30 FPS:** no added delay at a steady 60 FPS (simulated).
+- **Reading the buttons:** the patch reads them at the moments the unpatched game at 30 FPS would. In the simulated tests at a steady 60 FPS, every press arrived in the same step.
+- **Compared with the unpatched game at 30 FPS:** no added delay at a steady 60 FPS (simulated).
 - **Compared with a game that really runs at 60:** a new pose is fully visible 1/60 of a second later, because the halfway picture comes first.
-- **If your device can't hold 60 FPS:** a press took about 8 to 25 milliseconds longer to show than in the original (typical values, simulated).
-- **After a long freeze:** a press can land one step earlier or later than in the original. In simulations, a freeze of 55 milliseconds or more could in rare cases change which finishing move the Hammer spin ends with.
+- **If your device can't hold 60 FPS:** a press took about 8 to 25 milliseconds longer to show than in the unpatched game at 30 FPS (typical values, simulated).
+- **After a long freeze:** a press can land one step earlier or later than without the patch. In simulations, a freeze of 55 milliseconds or more could in rare cases change which finishing move the Hammer spin ends with.
 
 ## What else had to be fixed
 
@@ -96,6 +96,7 @@ The patch adds 2 to that number each time you load your save from the title scre
 **Good to know**
 - The game saves by itself right after loading, so the new number is kept even if you don't save.
 - Charms you already own don't change.
+- Don't combine it with another charm table fix. The one in NGRP's cheats changes the same routine, which can crash the game.
 - The same number is also used for other small random things, such as some effects. They get different random numbers too, as they do in normal play.
 
 ## Every change in the file
